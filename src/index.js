@@ -2,7 +2,7 @@
  * @private
  */
 function _toYear(year) {
-  if (!year) {
+  if (!year && year !== 0) {
     year = new Date().getFullYear()
   } else if (year instanceof Date) {
     year = year.getFullYear()
