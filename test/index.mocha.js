@@ -2797,6 +2797,29 @@ describe('#easter', function () {
     assert.deepStrictEqual(_res, { year: 2015, month: 4, day: 5 })
   })
 
+  for (const [name, calculate, expected] of [
+    ['easter', easter, '0000-04-09'],
+    ['gregorianEaster', gregorianEaster, '0000-04-09'],
+    ['julianEaster', julianEaster, '0000-04-11'],
+    ['orthodoxEaster', orthodoxEaster, '0000-04-09']
+  ]) {
+    it(name + ' preserves numeric year zero', function () {
+      const date = new Date(2000, 5, 1)
+      date.setFullYear(0)
+      const result = calculate(0)
+      assert.strictEqual(result.toString(), expected)
+      assert.deepStrictEqual(result, calculate('0'))
+      assert.deepStrictEqual(result, calculate(date))
+    })
+
+    it(name + ' defaults to the current year when omitted', function () {
+      const currentYear = calculate(new Date().getFullYear())
+      assert.deepStrictEqual(calculate(), currentYear)
+      assert.deepStrictEqual(calculate(undefined), currentYear)
+      assert.deepStrictEqual(calculate(''), currentYear)
+    })
+  }
+
   it.skip('devel', function () {
     console.log(easter(2016))
     console.log(gregorianEaster(new Date('2016-01-01')))
